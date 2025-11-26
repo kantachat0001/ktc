@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟอร์มลงทะเบียนกิจกรรม</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f7f9fc;
+        }
+
+        
+        input:invalid:not(:focus):not(:placeholder-shown),
+        select:invalid:not(:focus):not(:placeholder-shown) {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        input:invalid:not(:focus):not(:placeholder-shown) ~ .error-message,
+        select:invalid:not(:focus):not(:placeholder-shown) ~ .error-message {
+            display: block;
+        }
+
+        .error-message {
+            display: none;
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-xl bg-white p-8 rounded-xl shadow-2xl border border-gray-100">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-indigo-500 pb-3">
+            แบบฟอร์มลงทะเบียนกิจกรรม
+        </h1>
+
+        <form id="activityForm" class="space-y-6">
+
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700"
+                       for="fullname">ชื่อ–นามสกุล <span class="text-red-500">*</span></label>
+
+                <input type="text" id="fullname" name="fullname" required
+                       placeholder="กรุณากรอกชื่อ–นามสกุล"
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md 
+                              focus:ring-indigo-500 focus:border-indigo-500">
+
+                <div class="error-message">กรุณากรอกชื่อ–นามสกุล</div>
+            </div>
+
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700"
+                       for="email">อีเมล <span class="text-red-500">*</span></label>
+
+                <input type="email" id="email" name="email" required
+                       placeholder="ตัวอย่าง: user@example.com"
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md 
+                              focus:ring-indigo-500 focus:border-indigo-500">
+
+                <div class="error-message">รูปแบบอีเมลไม่ถูกต้อง</div>
+            </div>
+
+           
+            <div>
+                <label class="block text-sm font-medium text-gray-700"
+                       for="age">อายุ (15–50 ปี) <span class="text-red-500">*</span></label>
+
+                <input type="number" id="age" name="age" required min="15" max="50"
+                       placeholder="ระบุอายุของคุณ"
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md 
+                              focus:ring-indigo-500 focus:border-indigo-500">
+
+                <div class="error-message">อายุต้องอยู่ระหว่าง 15–50 ปี</div>
+            </div>
+
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700"
+                       for="department">แผนก <span class="text-red-500">*</span></label>
+
+                <select id="department" name="department" required
+                        class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md 
+                               focus:ring-indigo-500 focus:border-indigo-500">
+
+                    <option value="" disabled selected>-- เลือกแผนก --</option>
+                    <option value="การตลาด">การตลาด</option>
+                    <option value="การบัญชี">การบัญชี</option>
+                    <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+                    <option value="คอมพิวเตอร์ธุรกิจ">คอมพิวเตอร์ธุรกิจ</option>
+                    <option value="โลจิสติกส์">โลจิสติกส์</option>
+                    <option value="การท่องเที่ยว">การท่องเที่ยว</option>
+                </select>
+
+                <div class="error-message">กรุณาเลือกแผนก</div>
+            </div>
+
+            
+            <div class="pt-4">
+                <button type="submit"
+                        class="w-full py-2 px-4 text-lg font-medium text-white bg-indigo-600 
+                               hover:bg-indigo-700 rounded-md shadow-sm transition duration-200">
+                    ส่งข้อมูลลงทะเบียน
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
